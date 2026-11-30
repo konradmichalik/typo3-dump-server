@@ -82,12 +82,12 @@ EOF
         $format = $input->getOption('format');
 
         if (!is_string($format)) {
-            throw new InvalidArgumentException('Format option must be a string.', 8369534571);
+            throw new InvalidArgumentException('Format option must be a string.', 1764700001);
         }
 
         $descriptor = $this->descriptors[$format] ?? null;
         if (null === $descriptor) {
-            throw new InvalidArgumentException(sprintf('Unsupported format "%s".', $format), 8369534570);
+            throw new InvalidArgumentException(sprintf('Unsupported format "%s".', $format), 1764700002);
         }
 
         // @codeCoverageIgnoreStart
