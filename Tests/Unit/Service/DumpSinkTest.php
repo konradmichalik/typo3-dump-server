@@ -119,7 +119,7 @@ final class DumpSinkTest extends TestCase
 
         $sink->write($this->path, $data, ['timestamp' => 1758182400]);
 
-        self::assertSame(0600, fileperms($this->path) & 0777);
+        self::assertSame(0o600, fileperms($this->path) & 0o777);
     }
 
     /**

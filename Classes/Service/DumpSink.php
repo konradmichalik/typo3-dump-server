@@ -74,7 +74,7 @@ final readonly class DumpSink
             return;
         }
 
-        chmod($path, 0600);
+        chmod($path, 0o600);
 
         if (flock($handle, LOCK_EX)) {
             $stat = fstat($handle);
