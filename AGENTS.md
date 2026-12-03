@@ -41,13 +41,13 @@ ddev launch
 Lint, fix, static analysis and migration run through `ddev cgl`, which executes the scripts of `Tests/CGL/composer.json`:
 
 ```bash
-ddev cgl lint      # composer, editorconfig, language, php, typoscript
+ddev cgl lint      # composer, editorconfig, php
 ddev cgl fix       # composer, editorconfig, php
 ddev cgl sca       # PHPStan
 ddev cgl migration # Rector
 ```
 
-Single linters: `ddev cgl lint:composer`, `lint:editorconfig`, `lint:language`, `lint:php`, `lint:typoscript`. Matching fixers: `fix:composer`, `fix:editorconfig`, `fix:php`.
+Single linters: `ddev cgl lint:composer`, `lint:editorconfig`, `lint:php`. Matching fixers: `fix:composer`, `fix:editorconfig`, `fix:php`.
 
 ## Testing
 
