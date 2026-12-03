@@ -1,5 +1,8 @@
 includes:
 	- %rootDir%/../../konradmichalik/phpstan-typo3-preset/phpstan.neon.dist
+	- %rootDir%/../../shipmonk/dead-code-detector/rules.neon
+	- %rootDir%/../../konradmichalik/phpstan-typo3-dead-code/rules.neon
+	- %rootDir%/../../konradmichalik/ttt/extension.neon
 	- phpstan-baseline.neon
 
 parameters:
@@ -12,6 +15,46 @@ parameters:
 		- ../../Classes
 		- ../../Configuration
 		- ../../Resources
+		- ../../Tests/Unit
+		- ../../ext_localconf.php
 
 	excludePaths:
 		- ../../.Build (?)
+
+	ignoreErrors:
+		# Tests were not analysed before, the strict preset rules are only enforced for production code
+		-
+			identifier: disallowed.function
+			path: ../../Tests/Unit/*
+		-
+			identifier: exceptionCode.outOfRange
+			path: ../../Tests/Unit/*
+		-
+			identifier: offsetAccess.nonOffsetAccessible
+			path: ../../Tests/Unit/*
+		-
+			identifier: arrayValues.list
+			path: ../../Tests/Unit/*
+		-
+			identifier: return.type
+			path: ../../Tests/Unit/*
+		-
+			identifier: argument.type
+			path: ../../Tests/Unit/*
+		-
+			identifier: staticMethod.alreadyNarrowedType
+			path: ../../Tests/Unit/*
+		-
+			identifier: ergebnis.noErrorSuppression
+			path: ../../Tests/Unit/*
+		# The fixture properties are only read through the dumper
+		-
+			identifier: shipmonk.deadProperty.neverRead
+			path: ../../Tests/Unit/Dumper/DumpNormalizerTest.php
+		-
+			identifier: property.onlyWritten
+			path: ../../Tests/Unit/Dumper/DumpNormalizerTest.php
+		# The environment values are dynamic (socket address, temp file) and tearDown() restores them
+		-
+			identifier: ttt.directGlobalState
+			path: ../../Tests/Unit/Service/DumpHandlerTest.php
