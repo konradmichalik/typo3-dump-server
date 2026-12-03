@@ -60,7 +60,7 @@ ddev exec vendor/bin/phpunit Tests/Unit/Service/DumpHandlerTest.php
 ddev exec vendor/bin/phpunit --filter testMethodName
 ```
 
-CI runs the shared `tests-typo3` workflow on PHP 8.2, 8.3, 8.4, 8.5 and 8.6 (8.6 not with TYPO3 11.5 and 12.4). The CGL workflow runs the linters on every push.
+CI runs the shared `tests-typo3` workflow on PHP 8.2, 8.3, 8.4, 8.5 and 8.6 (8.6 not with TYPO3 11.5 and 12.4). Both workflows run on pull requests and on pushes to `main` and `renovate/**`. The CGL workflow runs the linters.
 
 ## Code style and static analysis
 
