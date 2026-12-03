@@ -67,6 +67,7 @@ CI runs the shared `tests-typo3` workflow on PHP 8.2, 8.3, 8.4, 8.5 and 8.6 (8.6
 - PHP CS Fixer with `konradmichalik/php-cs-fixer-preset`, config in `Tests/CGL/.php-cs-fixer.php`
 - Every PHP file starts with `declare(strict_types=1);` followed by the license DocBlock header (`This file is part of the "typo3_dump_server" TYPO3 CMS extension.`, copyright, license). The fixer generates it, run `ddev cgl fix:php`
 - PHPStan level `max` with `konradmichalik/phpstan-typo3-preset`, baseline in `Tests/CGL/phpstan-baseline.neon`
+- PHPStan also analyses `Tests/Unit`, `Configuration/` and `ext_localconf.php` with `shipmonk/dead-code-detector` (TYPO3 entry points via `konradmichalik/phpstan-typo3-dead-code`) and the `ttt.directGlobalState` rule of `konradmichalik/ttt`. Findings that are intended are ignored with a reason in `Tests/CGL/phpstan.neon`
 - Rector config in `Tests/CGL/rector.php`
 - `composer-dependency-analyser` checks dependencies (`ddev cgl analyze`)
 - EditorConfig is enforced via `.editorconfig`
