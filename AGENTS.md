@@ -6,7 +6,7 @@ TYPO3 extension that brings the Symfony Var Dump Server to TYPO3. It collects al
 
 - Package: `konradmichalik/typo3-dump-server`, extension key `typo3_dump_server`
 - Namespace: `KonradMichalik\Typo3DumpServer` (PSR-4, `Classes/`)
-- Requirements: PHP 8.2 to 8.5, TYPO3 11.5, 12.4, 13.4 and 14.0
+- Requirements: PHP 8.2 to 8.6, TYPO3 11.5, 12.4, 13.4 and 14.0
 
 ## Structure
 
@@ -60,7 +60,7 @@ ddev exec vendor/bin/phpunit Tests/Unit/Service/DumpHandlerTest.php
 ddev exec vendor/bin/phpunit --filter testMethodName
 ```
 
-CI runs the shared `tests-typo3` workflow on PHP 8.2, 8.3, 8.4 and 8.5. The CGL workflow runs the linters on every push.
+CI runs the shared `tests-typo3` workflow on PHP 8.2, 8.3, 8.4, 8.5 and 8.6 (8.6 not with TYPO3 11.5 and 12.4). The CGL workflow runs the linters on every push.
 
 ## Code style and static analysis
 
