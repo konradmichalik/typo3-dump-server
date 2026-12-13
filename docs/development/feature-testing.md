@@ -1,6 +1,6 @@
 [Contributing](../../CONTRIBUTING.md) › Feature testing
 
-# Development & Feature Testing
+# Feature testing
 
 Quick guide to test all extension features in the DDEV environment.
 
@@ -32,7 +32,7 @@ Expected output in the dump server terminal:
 
 - **date** — timestamp
 - **source** — file and line of the `dump()` call
-- **file** — relative file path
+- **file** — absolute file path
 - **typo3** — version and application context (e.g. `13.4.x (Development)`)
 
 Stop the server with `Ctrl+C`.
@@ -99,7 +99,7 @@ No configuration needed — the `Typo3ContextProvider` reads `Typo3Version` and 
 When the dump server is **not running**, `dump()` renders output in the frontend by default. To suppress this:
 
 1. Go to **Admin Tools > Settings > Extension Configuration > typo3_dump_server**
-2. Enable **suppressDump**
+1. Enable **suppressDump**
 
 Or via CLI:
 
@@ -111,7 +111,7 @@ Now `dump()` calls produce no output when the server is offline.
 
 ## 6. DumpEvent (PSR-14)
 
-The `DemoListener` in `.ddev/test/packages/sitepackage/Classes/EventListener/DemoListener.php` listens to `DumpEvent`. Uncomment the `DebuggerUtility::var_dump()` line to see it in action:
+The `DemoListener` in `Tests/Acceptance/Fixtures/packages/sitepackage/Classes/EventListener/DemoListener.php` listens to `DumpEvent`. Uncomment the `DebuggerUtility::var_dump()` line to see it in action:
 
 ```php
 public function __invoke(DumpEvent $event): void

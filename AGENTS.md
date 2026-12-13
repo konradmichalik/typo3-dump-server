@@ -22,7 +22,7 @@ TYPO3 extension that brings the Symfony Var Dump Server to TYPO3. It collects al
 - `docs/` user docs and `docs/development/feature-testing.md` (manual feature checklist)
 - `.ddev/` DDEV setup, including commands to install TYPO3 11 to 14 test instances
 
-Configuration: extension setting `suppressDump`, environment variables `TYPO3_DUMP_SERVER_HOST` (default `tcp://127.0.0.1:9912`), `TYPO3_DUMP_SERVER_SINK` (NDJSON file, only in `Development` context) and `TYPO3_DUMP_SERVER_IDE`.
+Configuration: extension setting `suppressDump`, environment variables `TYPO3_DUMP_SERVER_HOST` (default `tcp://127.0.0.1:9912`), `TYPO3_DUMP_SERVER_SINK` (NDJSON file, only in `Development` context), `TYPO3_DUMP_SERVER_IDE` and `TYPO3_DUMP_SERVER_PATH_MAP`.
 
 ## Development commands
 

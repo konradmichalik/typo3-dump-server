@@ -29,10 +29,7 @@ ddev cgl lint
 # Specific linters
 ddev cgl lint:composer
 ddev cgl lint:editorconfig
-ddev cgl lint:language
 ddev cgl lint:php
-ddev cgl lint:typoscript
-ddev cgl lint:yaml
 
 # Fix all CGL issues
 ddev cgl fix
@@ -85,8 +82,6 @@ ddev all typo3 database:updateschema
 ```
 
 ## Manual feature testing
-
-For a step-by-step checklist covering every feature (dump server, HTML/JSON formats, IDE deep links, events, ViewHelper, multi-version testing), see:
 
 | Page | What's inside |
 | --- | --- |
