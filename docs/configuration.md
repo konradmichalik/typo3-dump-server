@@ -2,7 +2,7 @@
 
 By default, a `dump()` call adds output like the following to the frontend if the dump server isn't running:
 
-![Dump output in frontend](./Images/output.jpg)
+![Dump output in frontend](images/output.jpg)
 
 ### `suppressDump`
 

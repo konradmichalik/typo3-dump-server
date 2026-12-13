@@ -21,15 +21,15 @@ This extension brings the [Symfony Var Dump Server](https://symfony.com/doc/curr
 
 The dump server gathers all `dump` call outputs, e.g. for preventing interference with HTTP or API responses.
 
-![Console Command](./Documentation/Images/screenshot.png)
+![Console Command](docs/images/screenshot.png)
 
 ## ✨ Features
 
 * Dump server collecting `dump()` output outside the HTTP/API response
-* [IDE deep links](Documentation/ide-deep-links.md) — click a source path to open it in your editor
-* [Output formats](Documentation/output-formats.md) — `cli`, `html`, and `json` (NDJSON), including AI-agent consumption
-* [PSR-14 events](Documentation/events.md) — react to dumps programmatically
-* [Extension configuration](Documentation/configuration.md) — suppress frontend output when no server is running
+* [IDE deep links](docs/usage.md) — click a source path to open it in your editor
+* [Output formats](docs/reference.md) — `cli`, `html`, and `json` (NDJSON), including AI-agent consumption
+* [PSR-14 events](docs/extending.md) — react to dumps programmatically
+* [Extension configuration](docs/configuration.md) — suppress frontend output when no server is running
 
 ## 🔥 Installation
 
@@ -66,14 +66,14 @@ vendor/bin/typo3 server:dump
 dump($variable);
 ```
 
-![Console Command](./Documentation/Images/screenshot-command.png)
+![Console Command](docs/images/screenshot-command.png)
 
 > [!WARNING]
 > The dump server protocol is unauthenticated and unencrypted, and dumps often contain sensitive data (credentials, session data, personal data). Keep the server bound to a loopback address (`127.0.0.1`) — never expose it via `0.0.0.0` or a public interface. Install the extension as a dev dependency (`composer require --dev`), and make sure production deployments run `composer install --no-dev` (or an equivalent process that excludes dev dependencies) so it is not deployed to production systems.
 
 ## ⚡ Usage
 
-![Screencast](./Documentation/Images/screencast.gif)
+![Screencast](docs/images/screencast.gif)
 
 ### Console command
 
@@ -116,11 +116,11 @@ Use the `symfony:dump` ViewHelper in your Fluid templates:
 
 | Page | What's inside |
 |------|----------------|
-| [Output formats](Documentation/output-formats.md) | `cli`, `html`, and `json` (NDJSON) output, plus the file sink for reading dumps without a running server, so agents can consume them |
-| [IDE deep links](Documentation/ide-deep-links.md) | Clickable source links in dump output, built-in IDEs and custom URL patterns |
-| [Extension configuration](Documentation/configuration.md) | Suppressing frontend dump output when no server is running |
-| [Events](Documentation/events.md) | Handling dumps programmatically via the PSR-14 `DumpEvent` |
-| [Development & feature testing](Documentation/DEVELOPMENT.md) | Manual QA checklist for contributors, covering every feature above |
+| [Output formats](docs/reference.md) | `cli`, `html`, and `json` (NDJSON) output, plus the file sink for reading dumps without a running server, so agents can consume them |
+| [IDE deep links](docs/usage.md) | Clickable source links in dump output, built-in IDEs and custom URL patterns |
+| [Extension configuration](docs/configuration.md) | Suppressing frontend dump output when no server is running |
+| [Events](docs/extending.md) | Handling dumps programmatically via the PSR-14 `DumpEvent` |
+| [Development & feature testing](docs/development/feature-testing.md) | Manual QA checklist for contributors, covering every feature above |
 
 ## 🧑‍💻 Contributing
 

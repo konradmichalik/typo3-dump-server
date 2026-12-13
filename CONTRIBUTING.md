@@ -86,7 +86,7 @@ ddev all typo3 database:updateschema
 
 ## Manual feature testing
 
-For a step-by-step checklist covering every feature (dump server, HTML/JSON formats, IDE deep links, events, ViewHelper, multi-version testing), see [`Documentation/DEVELOPMENT.md`](Documentation/DEVELOPMENT.md).
+For a step-by-step checklist covering every feature (dump server, HTML/JSON formats, IDE deep links, events, ViewHelper, multi-version testing), see [`docs/development/feature-testing.md`](docs/development/feature-testing.md).
 
 ## Submit a pull request
 

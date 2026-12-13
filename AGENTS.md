@@ -19,7 +19,7 @@ TYPO3 extension that brings the Symfony Var Dump Server to TYPO3. It collects al
 - `Configuration/`, `Resources/`, `ext_localconf.php` TYPO3 registration (`ext_localconf.php` calls `DumpHandler::register()`)
 - `Tests/Unit/` PHPUnit tests, mirrors `Classes/`
 - `Tests/CGL/` separate Composer project with all code style, static analysis and migration tooling. Its `composer.lock` is committed and updated by Renovate, so tool releases only reach CI through a Renovate PR
-- `Documentation/` user docs and `DEVELOPMENT.md` (manual feature checklist)
+- `docs/` user docs and `docs/development/feature-testing.md` (manual feature checklist)
 - `.ddev/` DDEV setup, including commands to install TYPO3 11 to 14 test instances
 
 Configuration: extension setting `suppressDump`, environment variables `TYPO3_DUMP_SERVER_HOST` (default `tcp://127.0.0.1:9912`), `TYPO3_DUMP_SERVER_SINK` (NDJSON file, only in `Development` context) and `TYPO3_DUMP_SERVER_IDE`.
