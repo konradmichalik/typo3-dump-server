@@ -86,11 +86,15 @@ ddev all typo3 database:updateschema
 
 ## Manual feature testing
 
-For a step-by-step checklist covering every feature (dump server, HTML/JSON formats, IDE deep links, events, ViewHelper, multi-version testing), see [`docs/development/feature-testing.md`](docs/development/feature-testing.md).
+For a step-by-step checklist covering every feature (dump server, HTML/JSON formats, IDE deep links, events, ViewHelper, multi-version testing), see:
+
+| Page | What's inside |
+| --- | --- |
+| [Feature testing](docs/development/feature-testing.md) | Manual QA checklist for every feature in the DDEV environment |
 
 ## Submit a pull request
 
-After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing.
+After completing your work, **open a pull request** and provide a description of your changes. Update the matching page in [docs/](docs/README.md) when a change affects what users see or configure. Ideally, your PR should reference an issue that explains the problem you are addressing.
 
 All mentioned code quality tools will run automatically on every pull request. For more details, see the relevant [workflows][1].
 

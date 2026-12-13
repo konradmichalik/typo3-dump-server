@@ -1,3 +1,5 @@
+[Contributing](../../CONTRIBUTING.md) › Feature testing
+
 # Development & Feature Testing
 
 Quick guide to test all extension features in the DDEV environment.
@@ -148,9 +150,6 @@ cd .Build/13
 vendor/bin/typo3 server:dump
 ```
 
-## Environment Variables
+## Environment variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `TYPO3_DUMP_SERVER_HOST` | `tcp://127.0.0.1:9912` | Dump server address |
-| `TYPO3_DUMP_SERVER_IDE` | *(unset)* | IDE for deep links (`phpstorm`, `vscode`, `sublime`, `textmate`, `atom`, or custom pattern) |
+All variables are described in [Configuration](../configuration.md).

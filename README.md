@@ -25,18 +25,18 @@ The dump server gathers all `dump` call outputs, e.g. for preventing interferenc
 
 ## ✨ Features
 
-* Dump server collecting `dump()` output outside the HTTP/API response
-* [IDE deep links](docs/usage.md) — click a source path to open it in your editor
-* [Output formats](docs/reference.md) — `cli`, `html`, and `json` (NDJSON), including AI-agent consumption
-* [PSR-14 events](docs/extending.md) — react to dumps programmatically
-* [Extension configuration](docs/configuration.md) — suppress frontend output when no server is running
+- [Dump server](docs/usage.md#collect-dumps-in-the-terminal) collecting `dump()` output outside the HTTP/API response, also from [Fluid templates](docs/usage.md#dump-in-a-fluid-template)
+- [IDE deep links](docs/usage.md#open-the-source-in-your-ide): click a source path to open it in your editor
+- [Output formats](docs/reference.md#output-formats): `cli`, `html` and `json` (NDJSON), plus a [file sink](docs/usage.md#read-dumps-without-a-running-server) for AI agents
+- [PSR-14 events](docs/extending.md): react to dumps programmatically
+- [Extension configuration](docs/configuration.md#suppressdump): suppress frontend output when no server is running
 
 ## 🔥 Installation
 
 ### Requirements
 
-* TYPO3 >= 11.5
-* PHP 8.2+
+- TYPO3 >= 11.5
+- PHP 8.2+
 
 ### Composer
 
@@ -69,58 +69,16 @@ dump($variable);
 ![Console Command](docs/images/screenshot-command.png)
 
 > [!WARNING]
-> The dump server protocol is unauthenticated and unencrypted, and dumps often contain sensitive data (credentials, session data, personal data). Keep the server bound to a loopback address (`127.0.0.1`) — never expose it via `0.0.0.0` or a public interface. Install the extension as a dev dependency (`composer require --dev`), and make sure production deployments run `composer install --no-dev` (or an equivalent process that excludes dev dependencies) so it is not deployed to production systems.
-
-## ⚡ Usage
-
-![Screencast](docs/images/screencast.gif)
-
-### Console command
-
-Use the format option to change the output format to `html`:
-
-```bash
-vendor/bin/typo3 server:dump --format=html > dump.html
-```
-
-> [!NOTE]
-> The dump server will be available at `tcp://127.0.0.1:9912` by default. Use the environment variable `TYPO3_DUMP_SERVER_HOST` to change the host.
-
-### TYPO3 context
-
-The dump server automatically displays the TYPO3 version and application context (e.g. `Development`, `Production`) alongside each dump output.
-
-### Dump function
-
-Use the `dump` function in your code:
-
-```php
-dump($variable);
-
-// or
-
-\Symfony\Component\VarDumper::dump($variable);
-```
-
-### ViewHelper
-
-Use the `symfony:dump` ViewHelper in your Fluid templates:
-
-```html
-<html xmlns:symfony="http://typo3.org/ns/KonradMichalik/Typo3DumpServer/ViewHelpers">
-
-<symfony:dump>{variable}</symfony:dump>
-```
+> The dump server protocol is unauthenticated and unencrypted, and dumps often contain sensitive data (credentials, session data, personal data). Keep the server bound to a loopback address (`127.0.0.1`), never expose it via `0.0.0.0` or a public interface. Install the extension as a dev dependency (`composer require --dev`), and make sure production deployments run `composer install --no-dev` (or an equivalent process that excludes dev dependencies) so it is not deployed to production systems.
 
 ## 📚 Documentation
 
-| Page | What's inside |
-|------|----------------|
-| [Output formats](docs/reference.md) | `cli`, `html`, and `json` (NDJSON) output, plus the file sink for reading dumps without a running server, so agents can consume them |
-| [IDE deep links](docs/usage.md) | Clickable source links in dump output, built-in IDEs and custom URL patterns |
-| [Extension configuration](docs/configuration.md) | Suppressing frontend dump output when no server is running |
-| [Events](docs/extending.md) | Handling dumps programmatically via the PSR-14 `DumpEvent` |
-| [Development & feature testing](docs/development/feature-testing.md) | Manual QA checklist for contributors, covering every feature above |
+| Chapter | What's inside |
+| --- | --- |
+| [Usage](docs/usage.md) | Collect dumps in the terminal, dump in Fluid, save as HTML, read dumps without a server, IDE links, keep dumps out of the frontend |
+| [Configuration](docs/configuration.md) | `suppressDump` and the environment variables for host, file sink, IDE and path mapping |
+| [Reference](docs/reference.md) | The `server:dump` command, its output formats and the JSON payload schema |
+| [Extending](docs/extending.md) | React to every dump through the PSR-14 `DumpEvent` |
 
 ## 🧑‍💻 Contributing
 
