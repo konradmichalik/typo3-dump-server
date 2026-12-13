@@ -1,6 +1,18 @@
-# Events
+# Extending
 
-You can listen to dump events programmatically using TYPO3's PSR-14 event system:
+React to every dump in your own code through a PSR-14 event.
+
+## `DumpEvent`
+
+`KonradMichalik\Typo3DumpServer\Event\DumpEvent` is dispatched for every dump sent to the dump server or the file sink.
+
+| Method | Returns |
+| --- | --- |
+| `getValue()` | The original dumped value |
+| `getType()` | The type of the value, as `gettype()` reports it |
+| `getContext()` | The context collected with the dump: filled for the file sink, empty for dumps sent to the dump server |
+
+A listener that logs the type of every dump:
 
 ```php
 use KonradMichalik\Typo3DumpServer\Event\DumpEvent;
