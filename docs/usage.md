@@ -36,7 +36,7 @@ The dump appears in the terminal with its source file, line and the TYPO3 versio
 
 1. Render the template while `server:dump` runs.
 
-The value appears in the dump server like any other `dump()` call. Without a running server it renders inline, unless `suppressDump` is on.
+The value appears in the dump server like any other `dump()` call. Without a running server, it goes to the [file sink](#read-dumps-without-a-running-server) if one is configured in `Development`. Otherwise it renders inline, unless `suppressDump` is on.
 
 ## Save dumps as an HTML page
 

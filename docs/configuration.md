@@ -78,4 +78,4 @@ Replaces a container path with a host path in IDE links, as `<container path>=<h
 export TYPO3_DUMP_SERVER_PATH_MAP=/var/www/html=/Users/anna/Sites/shop
 ```
 
-Without it, `/var/www/html` is mapped to `DDEV_APPROOT` when that variable is set. Inside the DDEV web container `DDEV_APPROOT` is `/var/www/html` itself, so in DDEV set this variable to your host project path under `web_environment`. A value without `=` or with an empty side is ignored, and then no mapping applies.
+Without it, `/var/www/html` is mapped to `DDEV_APPROOT` when that variable is set. Inside the DDEV web container `DDEV_APPROOT` is `/var/www/html` itself, so in DDEV set `TYPO3_DUMP_SERVER_PATH_MAP=/var/www/html=<host project path>` under `web_environment`. A value without `=` or with an empty side is ignored, and then no mapping applies.

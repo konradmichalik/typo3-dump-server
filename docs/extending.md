@@ -4,7 +4,7 @@ React to every dump in your own code through a PSR-14 event.
 
 ## `DumpEvent`
 
-`KonradMichalik\Typo3DumpServer\Event\DumpEvent` is dispatched for every dump sent to the dump server or the file sink.
+`KonradMichalik\Typo3DumpServer\Event\DumpEvent` is dispatched for every dump sent to the dump server or the file sink. Dumps made before TYPO3's event dispatcher is available are delivered without an event.
 
 | Method | Returns |
 | --- | --- |
