@@ -18,6 +18,7 @@ use Rector\TypeDeclaration\Rector\ClassMethod\AddVoidReturnTypeWhereNoReturnRect
 use Rector\ValueObject\PhpVersion;
 use Ssch\TYPO3Rector\CodeQuality\General\{ConvertImplicitVariablesToExplicitGlobalsRector, ExtEmConfRector};
 use Ssch\TYPO3Rector\Configuration\Typo3Option;
+use Ssch\TYPO3Rector\Notifications\Christmas2026;
 use Ssch\TYPO3Rector\Set\{Typo3LevelSetList, Typo3SetList};
 
 $rootPath = dirname(__DIR__, 2);
@@ -60,5 +61,6 @@ return RectorConfig::configure()
             'ext_tables.php', // This line can be removed since TYPO3 11.4, see https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/11.4/Important-94280-MoveContentsOfExtPhpIntoLocalScopes.html
             'ClassAliasMap.php',
         ],
+        Christmas2026::class,
     ])
 ;
